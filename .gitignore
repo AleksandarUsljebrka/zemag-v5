@@ -1,0 +1,4 @@
+# sistemski fajlovi koji ne idu na git
+Thumbs.db
+desktop.ini
+.DS_Store
