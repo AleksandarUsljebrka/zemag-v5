@@ -178,7 +178,7 @@
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
     p { margin: 0; max-width: 65ch; }
-    h1, h2, h3 { margin: 0; font-family: var(--font-head); font-weight: 300; text-wrap: balance; }
+    h1, h2, h3 { margin: 0; font-family: var(--font-head); font-weight: 500; text-wrap: balance; }
     /* prelamanje: naslovi ravnomerno, pasusi bez jedne reči u poslednjem redu, bez rastavljanja reči */
     p, li, figcaption, label, legend, .lead { text-wrap: pretty; }
     body { hyphens: manual; overflow-wrap: break-word; }
@@ -198,12 +198,12 @@
     h2 {
       font-size: clamp(2.25rem, 4.8vw, 4.25rem);
       line-height: 1.04;
-      letter-spacing: -.04em;
+      letter-spacing: -.03em;
       padding-bottom: .06em;          /* prostor za kvačice i silazne poteze */
     }
     h3 {
       font-size: 1.5rem;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.2;
       letter-spacing: -.02em;
     }
@@ -260,18 +260,29 @@
     /* tri kolone: leva i desna su iste širine, pa je meni tačno na sredini */
     .header .wrap { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
     .head-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
-    /* znak: žuti kran, strela prelazi preko natpisa */
+    /* znak: žuti natpis Zemag i plava zgrada */
     .logo { display: block; justify-self: start; color: var(--t-d); text-decoration: none; }
-    .logo-mark { display: block; height: 46px; width: auto; overflow: visible; }
+    .logo-mark { display: block; height: 56px; width: auto; }
     .nav { display: flex; gap: 28px; }
     .nav a {
       font-size: .9375rem;
       color: var(--m-d);
       text-decoration: none;
+      position: relative;
       transition: color .2s ease;
     }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+      background: var(--accent);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform .25s var(--ease-out);
+    }
     .nav a.current { color: var(--t-d); }
-    @media (hover: hover) and (pointer: fine) { .nav a:hover { color: var(--t-d); } }
+    .nav a.current::after { transform: scaleX(1); transform-origin: left; }
+    @media (hover: hover) and (pointer: fine) {
+      .nav a:hover { color: var(--t-d); }
+      .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+    }
     .header .btn { min-height: 44px; padding: 0 16px; font-size: .9375rem; }
 
     /* dugme za meni: samo na telefonu i tabletu */
@@ -325,7 +336,7 @@
       min-height: 64px;
       border-top: 1px solid var(--l-d);
       font-family: var(--font-head);
-      font-weight: 300;
+      font-weight: 500;
       font-size: 1.75rem;
       letter-spacing: -.03em;
       text-decoration: none;
@@ -381,7 +392,7 @@
     .hero h1 {
       font-size: clamp(3rem, 7.6vw, 6.75rem);
       line-height: 1.02;
-      letter-spacing: -.045em;
+      letter-spacing: -.035em;
       max-width: 12ch;
       padding-bottom: .06em;
     }
@@ -432,10 +443,10 @@
     .statement p {
       max-width: 24ch;
       font-family: var(--font-head);
-      font-weight: 300;
+      font-weight: 500;
       font-size: clamp(1.875rem, 4.2vw, 3.75rem);
       line-height: 1.12;
-      letter-spacing: -.035em;
+      letter-spacing: -.03em;
     }
     .statement .sw { opacity: .22; transition: opacity .35s ease; }
     .statement .sw.lit { opacity: 1; }
@@ -452,7 +463,15 @@
     .statement-foot span { font-size: 1rem; }
 
     /* ================= Usluge ================= */
-    .svc { --svc-h: min(560px, calc(100vh - var(--header) - 80px)); display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
+    /* okvir slike je 3:4 kao i fotografije, pa se ne seku; visina staje u ekran */
+    .svc {
+      --svc-w: min(450px, 40vw, calc((100vh - var(--header) - 80px) * .75));
+      --svc-h: calc(var(--svc-w) * 4 / 3);
+      display: grid;
+      grid-template-columns: var(--svc-w) 1fr;
+      gap: clamp(40px, 6vw, 88px);
+      align-items: start;
+    }
     .svc-media {
       position: sticky;
       top: calc(var(--header) + 40px);
@@ -461,6 +480,7 @@
       overflow: hidden;
       background: #DCD9D0;
     }
+    /* sve četiri fotografije su 3:4 kao i okvir, pa se vide cele */
     .svc-media img {
       position: absolute;
       inset: 0;
@@ -607,10 +627,10 @@
     }
     .brand-name {
       font-family: var(--font-head);
-      font-weight: 300;
+      font-weight: 500;
       font-size: clamp(2.75rem, 9vw, 7.5rem);
       line-height: 1;
-      letter-spacing: -.05em;
+      letter-spacing: -.04em;
       padding-bottom: .04em;
       transition: transform .3s var(--ease-out);
     }
@@ -664,16 +684,6 @@
     .gal-track .g6 { grid-column: 9 / 13; }
     .gal-track .ph { height: 100%; overflow: hidden; border-radius: 4px; background: var(--carbon); }
     .gal-track img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s var(--ease-out); }
-    .gal-track figcaption {
-      position: absolute;
-      left: 12px; bottom: 12px;
-      padding: 5px 10px;
-      border-radius: 4px;
-      background: rgba(14, 15, 16, .78);
-      font-size: .8125rem;
-      color: var(--t-d);
-      pointer-events: none;
-    }
     .gal-count { display: none; }
     @media (hover: hover) and (pointer: fine) {
       .gal-track figure:hover .ph.in img { transform: scale(1.03); }
@@ -710,10 +720,10 @@
       display: inline-block;
       margin-top: 40px;
       font-family: var(--font-head);
-      font-weight: 300;
+      font-weight: 500;
       font-size: clamp(2.75rem, 6.2vw, 5.25rem);
       line-height: 1;
-      letter-spacing: -.045em;
+      letter-spacing: -.035em;
       text-decoration: none;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -808,7 +818,7 @@
     @media (max-width: 768px) {
       :root { --header: 64px; --gutter: 20px; --pad: 96px; }
       body { font-size: 1rem; }
-      .logo-mark { height: 38px; }
+      .logo-mark { height: 46px; }
       .trolley { display: none; }
       .sec-head { grid-template-columns: 1fr; gap: 20px; }
 
@@ -828,7 +838,7 @@
       .svc-n { font-size: 1.25rem; line-height: 1.45; }
       .svc-item h3 { font-size: 1.375rem; }
       .svc-photo { display: block; margin-top: 28px; border-radius: 4px; overflow: hidden; }
-      .svc-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .svc-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 
       .story { height: 280vh; }
       .story-pin::after { content: ""; position: absolute; inset: 45% 0 0 0; background: linear-gradient(transparent, rgba(14, 15, 16, .92) 55%); pointer-events: none; }
@@ -923,6 +933,7 @@
       .svc-media img { transform: none !important; }
       .scroll-cue i::after { animation: none; }
       .btn:active, .chip:active span { transform: none; }
+      .nav a::after { transition: none; }
     }
   </style>
 </head>
@@ -940,7 +951,7 @@
   <header class="header">
     <div class="wrap">
       <a href="#top" class="logo" aria-label="Zemag, početak strane">
-        <svg class="logo-mark" viewBox="0 0 182 61" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 56V13M23 56V13" stroke="#F5B000" stroke-width="1.6"/><path d="M15,56.0 L23,50.0 L15,44.0 L23,38.0 L15,32.0 L23,26.0 L15,20.0 L23,14.0" stroke="#F5B000" stroke-width="1"/><rect x="9" y="56" width="20" height="4" fill="#8D8A84"/><rect x="13" y="10" width="12" height="4" fill="#F5B000"/><rect x="24" y="12" width="7" height="6" rx="1" fill="#F5B000"/><rect x="26.5" y="13.5" width="3" height="2.6" fill="#0E0F10"/><path d="M15 10L19 1L23 10" stroke="#F5B000" stroke-width="1.4" stroke-linejoin="round"/><path d="M23 7H176L180 9L176 11H23" stroke="#F5B000" stroke-width="1.4" stroke-linejoin="round"/><path d="M25.0,11 L31.0,7 L37.0,11 L43.0,7 L49.0,11 L55.0,7 L61.0,11 L67.0,7 L73.0,11 L79.0,7 L85.0,11 L91.0,7 L97.0,11 L103.0,7 L109.0,11 L115.0,7 L121.0,11 L127.0,7 L133.0,11 L139.0,7 L145.0,11 L151.0,7 L157.0,11 L163.0,7 L169.0,11 L175.0,7" stroke="#F5B000" stroke-width=".9"/><path d="M15 7H1V11H15" stroke="#F5B000" stroke-width="1.4" stroke-linejoin="round"/><rect x="1" y="11" width="7" height="7" fill="#8D8A84"/><path d="M19 1L120 7M19 1L1 7" stroke="#A2A19B" stroke-width=".7"/><rect x="163" y="11" width="8" height="2.5" fill="#F5B000"/><path d="M167 13.5V24" stroke="#A2A19B" stroke-width=".8"/><rect x="164.5" y="24" width="5" height="3.5" fill="#F5B000"/><path d="M167 27.5V31a3 3 0 1 1-3-3" stroke="#F5B000" stroke-width="1.5" stroke-linecap="round"/><text x="33" y="56" fill="currentColor" font-family="Geist, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="38" letter-spacing="-.8">ZEMAG</text></svg>
+        <img class="logo-mark" src="img/zemag-logo-112.webp" srcset="img/zemag-logo-168.webp 3x" alt="" width="134" height="56">
       </a>
       <nav class="nav" aria-label="Glavna navigacija">
         <a href="#usluge">Usluge</a>
@@ -1002,7 +1013,7 @@
       <img decoding="async" class="hero-img" src="img/montaza-autodizalica-2200.webp" srcset="img/montaza-autodizalica-1000.webp 1000w, img/montaza-autodizalica-1600.webp 1600w, img/montaza-autodizalica-2200.webp 2200w" sizes="100vw" alt="Montaža toranjskog krana uz autodizalicu" width="2200" height="1650" fetchpriority="high">
       <div class="wrap hero-body">
         <h1 data-split>Kad kran stane, stane i&nbsp;gradilište.</h1>
-        <p class="lead hero-fade" style="transition-delay:.35s">Montiramo, demontiramo i&nbsp;popravljamo toranjske kranove. Menjamo delove i&nbsp;na hidrauličnim&nbsp;dizalicama.</p>
+        <p class="lead hero-fade" style="transition-delay:.35s">Montiramo, demontiramo i&nbsp;popravljamo toranjske kranove. Servisiramo i&nbsp;hidraulične agregate za teleskopiranje&nbsp;krana.</p>
         <div class="hero-actions hero-fade" style="transition-delay:.45s">
           <a href="tel:+38163225932" class="btn btn-primary" aria-label="Pozovite 063 225 932">Pozovite</a>
           <a href="#kontakt" class="btn btn-ghost">Pošaljite upit
@@ -1025,7 +1036,7 @@
       <div class="wrap">
         <p data-words>Radimo na kranovima Metalna, Potain i&nbsp;Liebherr. Postavimo ih, rastavimo i&nbsp;popravimo. Ako fali deo, verovatno ga imamo na&nbsp;lageru.</p>
         <div class="statement-foot reveal" data-reveal>
-          <span>GR Zemag, Dr&nbsp;Ivana Ribara&nbsp;72, Novi Beograd</span>
+          <span>GR Zemag, Dr&nbsp;Ivana Ribara&nbsp;72, Novi&nbsp;Beograd</span>
           <a href="tel:+38163225932" class="btn btn-ink" aria-label="Pozovite 063 225 932">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
             Pozovite
@@ -1045,7 +1056,7 @@
         <div class="svc">
           <div class="svc-media" aria-hidden="true">
             <img decoding="async" loading="lazy" class="on" src="img/montaza-strele-1050.webp" srcset="img/montaza-strele-800.webp 800w, img/montaza-strele-1050.webp 1050w" sizes="(max-width: 768px) 1px, 42vw" alt="" width="1050" height="1400">
-            <img decoding="async" src="img/transport-krana-1600.webp" srcset="img/transport-krana-800.webp 800w, img/transport-krana-1600.webp 1600w" sizes="(max-width: 768px) 1px, 42vw" alt="" width="1600" height="1200" loading="lazy">
+            <img decoding="async" src="img/demontaza-zgrada-1050.webp" srcset="img/demontaza-zgrada-800.webp 800w, img/demontaza-zgrada-1050.webp 1050w" sizes="(max-width: 768px) 1px, 42vw" alt="" width="1050" height="1400" loading="lazy">
             <img decoding="async" src="img/detalj-reduktor-900.webp" srcset="img/detalj-reduktor-800.webp 800w, img/detalj-reduktor-900.webp 900w" sizes="(max-width: 768px) 1px, 42vw" alt="" width="900" height="1200" loading="lazy">
             <img decoding="async" src="img/detalj-kotur-900.webp" srcset="img/detalj-kotur-800.webp 800w, img/detalj-kotur-900.webp 900w" sizes="(max-width: 768px) 1px, 42vw" alt="" width="900" height="1200" loading="lazy">
           </div>
@@ -1055,7 +1066,7 @@
               <span class="svc-n">01</span>
               <div>
                 <h3>Montaža</h3>
-                <p>Postavljamo kran na gradilištu. Slažemo sekcije stuba, podižemo strelu i&nbsp;protivstrelu, povezujemo elektriku. Pre nego što kran predamo rukovaocu, proverimo kočnice&nbsp;i&nbsp;graničnike.</p>
+                <p>Postavljamo kran na gradilištu. Slažemo sekcije stuba, podižemo strelu i&nbsp;protivstrelu, povezujemo elektriku. Pre nego što kran predamo rukovaocu, proverimo kočnice i&nbsp;graničnike.</p>
                 <ul class="svc-tags"><li>Stub</li><li>Strela</li><li>Elektrika</li><li>Probni rad</li></ul>
                 <div class="svc-photo"><img decoding="async" src="img/montaza-strele-1050.webp" srcset="img/montaza-strele-800.webp 800w, img/montaza-strele-1050.webp 1050w" sizes="100vw" alt="Montaža strele toranjskog krana" loading="lazy" width="1050" height="1400"></div>
               </div>
@@ -1066,14 +1077,14 @@
                 <h3>Demontaža i&nbsp;premeštanje</h3>
                 <p>Kad se zgrada završi, kran mora da ode. Rastavljamo ga deo po deo i&nbsp;spremamo za kamion. Ako treba, isti kran montiramo na sledećem&nbsp;gradilištu.</p>
                 <ul class="svc-tags"><li>Rastavljanje</li><li>Utovar</li><li>Nova lokacija</li></ul>
-                <div class="svc-photo"><img decoding="async" src="img/transport-krana-1600.webp" srcset="img/transport-krana-800.webp 800w, img/transport-krana-1600.webp 1600w" sizes="100vw" alt="Delovi demontiranog krana na kamionu" loading="lazy" width="1600" height="1200"></div>
+                <div class="svc-photo"><img decoding="async" src="img/demontaza-zgrada-1050.webp" srcset="img/demontaza-zgrada-800.webp 800w, img/demontaza-zgrada-1050.webp 1050w" sizes="100vw" alt="Toranjski kran pored zgrade pred završetak, kamion ispod krana" loading="lazy" width="1050" height="1400"></div>
               </div>
             </article>
             <article class="svc-item" id="servis">
               <span class="svc-n">03</span>
               <div>
                 <h3>Servis i&nbsp;popravke</h3>
-                <p>Menjamo bilo koji deo krana: ležajeve, koturove, reduktore, motore, delove u&nbsp;<span class="nw">elektro-ormanu</span>. Servisiramo i&nbsp;hidraulične&nbsp;dizalice.</p>
+                <p>Menjamo bilo koji deo krana: ležajeve, koturače, reduktore, motore, delove u&nbsp;<span class="nw">elektro-ormanu</span>. Servisiramo i&nbsp;hidraulične&nbsp;dizalice.</p>
                 <ul class="svc-tags"><li>Reduktori</li><li>Motori</li><li>Kočnice</li><li><span class="nw">Elektro-orman</span></li></ul>
                 <div class="svc-photo"><img decoding="async" src="img/detalj-reduktor-900.webp" srcset="img/detalj-reduktor-800.webp 800w, img/detalj-reduktor-900.webp 900w" sizes="100vw" alt="Otvoren reduktor krana tokom popravke" loading="lazy" width="900" height="1200"></div>
               </div>
@@ -1083,8 +1094,8 @@
               <div>
                 <h3>Rezervni delovi</h3>
                 <p>Imamo veliki izbor rezervnih delova. Recite nam model krana i&nbsp;koji deo tražite, pa vam odmah kažemo da li ga&nbsp;imamo.</p>
-                <ul class="svc-tags"><li>Koturovi</li><li>Ležajevi</li><li>Motori</li></ul>
-                <div class="svc-photo"><img decoding="async" src="img/detalj-kotur-900.webp" srcset="img/detalj-kotur-800.webp 800w, img/detalj-kotur-900.webp 900w" sizes="100vw" alt="Kotur sa ležajem, rezervni deo za kran" loading="lazy" width="900" height="1200"></div>
+                <ul class="svc-tags"><li>Koturače</li><li>Ležajevi</li><li>Motori</li></ul>
+                <div class="svc-photo"><img decoding="async" src="img/detalj-kotur-900.webp" srcset="img/detalj-kotur-800.webp 800w, img/detalj-kotur-900.webp 900w" sizes="100vw" alt="Koturača sa ležajem, rezervni deo za kran" loading="lazy" width="900" height="1200"></div>
               </div>
             </article>
           </div>
@@ -1136,7 +1147,7 @@
     <section id="kranovi" class="sec sec-dark">
       <div class="wrap">
         <div class="sec-head">
-          <h2 data-split data-reveal>Na kojim kranovima radimo</h2>
+          <h2 data-split data-reveal>Na kojim kranovima&nbsp;radimo</h2>
           <p class="muted reveal" data-reveal style="--d:.1s">Kranove ovih proizvođača montiramo, servisiramo i&nbsp;za njih imamo delove. Kliknite na marku i&nbsp;upit je&nbsp;spreman.</p>
         </div>
         <div class="brands">
@@ -1168,7 +1179,7 @@
           </li>
           <li class="step">
             <h3>Pozovete nas</h3>
-            <p>Recite nam gde je gradilište, koji je kran i&nbsp;šta se dešava. Pošaljite i&nbsp;fotografiju natpisne pločice krana, iz nje vidimo model&nbsp;i&nbsp;godinu.</p>
+            <p>Recite nam gde je gradilište, koji je kran i&nbsp;šta se dešava. Pošaljite i&nbsp;fotografiju natpisne pločice krana, iz nje vidimo model i&nbsp;godinu.</p>
           </li>
           <li class="step">
             <h3>Dolazimo na gradilište</h3>
@@ -1195,12 +1206,12 @@
         </div>
         <div class="gal">
           <div class="gal-track">
-            <figure class="g1"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/pogled-iz-kabine-1600.webp" srcset="img/pogled-iz-kabine-800.webp 800w, img/pogled-iz-kabine-1600.webp 1600w" sizes="(max-width: 768px) 84vw, 50vw" alt="Pogled iz kabine krana na veliko gradilište" loading="lazy" width="1800" height="1350"></div><figcaption>Pogled iz kabine</figcaption></figure>
-            <figure class="g2"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/kran-novi-beograd-900.webp" srcset="img/kran-novi-beograd-800.webp 800w, img/kran-novi-beograd-900.webp 900w" sizes="(max-width: 768px) 84vw, 50vw" alt="Toranjski kran između stambenih kula" loading="lazy" width="900" height="1200"></div><figcaption>Novi Beograd</figcaption></figure>
-            <figure class="g3"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/detalj-motor-896.webp" srcset="img/detalj-motor-800.webp 800w, img/detalj-motor-896.webp 896w" sizes="(max-width: 768px) 84vw, 50vw" alt="Motor krana sa kočnicom" loading="lazy" width="896" height="1200"></div><figcaption>Motor sa kočnicom</figcaption></figure>
-            <figure class="g4"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/kranovi-naselje-1600.webp" srcset="img/kranovi-naselje-800.webp 800w, img/kranovi-naselje-1600.webp 1600w" sizes="(max-width: 768px) 84vw, 50vw" alt="Više kranova iznad novog naselja" loading="lazy" width="1600" height="1200"></div><figcaption>Novo naselje</figcaption></figure>
-            <figure class="g5"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/montaza-stub-1050.webp" srcset="img/montaza-stub-800.webp 800w, img/montaza-stub-1050.webp 1050w" sizes="(max-width: 768px) 84vw, 50vw" alt="Rad na stubu krana" loading="lazy" width="1050" height="1400"></div><figcaption>Rad na stubu</figcaption></figure>
-            <figure class="g6"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/detalj-elektroorman-1200.webp" srcset="img/detalj-elektroorman-800.webp 800w, img/detalj-elektroorman-1200.webp 1200w" sizes="(max-width: 768px) 84vw, 50vw" alt="Elektro-orman krana" loading="lazy" width="1200" height="900"></div><figcaption>Elektro-orman</figcaption></figure>
+            <figure class="g1"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/pogled-iz-kabine-1600.webp" srcset="img/pogled-iz-kabine-800.webp 800w, img/pogled-iz-kabine-1600.webp 1600w" sizes="(max-width: 768px) 84vw, 50vw" alt="Pogled iz kabine krana na veliko gradilište" loading="lazy" width="1800" height="1350"></div></figure>
+            <figure class="g2"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/kran-novi-beograd-900.webp" srcset="img/kran-novi-beograd-800.webp 800w, img/kran-novi-beograd-900.webp 900w" sizes="(max-width: 768px) 84vw, 50vw" alt="Toranjski kran između stambenih kula" loading="lazy" width="900" height="1200"></div></figure>
+            <figure class="g3"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/detalj-motor-896.webp" srcset="img/detalj-motor-800.webp 800w, img/detalj-motor-896.webp 896w" sizes="(max-width: 768px) 84vw, 50vw" alt="Motor krana sa kočnicom" loading="lazy" width="896" height="1200"></div></figure>
+            <figure class="g4"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/kranovi-naselje-1600.webp" srcset="img/kranovi-naselje-800.webp 800w, img/kranovi-naselje-1600.webp 1600w" sizes="(max-width: 768px) 84vw, 50vw" alt="Više kranova iznad novog naselja" loading="lazy" width="1600" height="1200"></div></figure>
+            <figure class="g5"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/montaza-stub-1050.webp" srcset="img/montaza-stub-800.webp 800w, img/montaza-stub-1050.webp 1050w" sizes="(max-width: 768px) 84vw, 50vw" alt="Rad na stubu krana" loading="lazy" width="1050" height="1400"></div></figure>
+            <figure class="g6"><div class="ph reveal-img" data-reveal><img decoding="async" src="img/detalj-elektroorman-1200.webp" srcset="img/detalj-elektroorman-800.webp 800w, img/detalj-elektroorman-1200.webp 1200w" sizes="(max-width: 768px) 84vw, 50vw" alt="Elektro-orman krana" loading="lazy" width="1200" height="900"></div></figure>
           </div>
           <div class="gal-count" aria-hidden="true"><span><b class="gal-cur">01</b> / 06</span><span class="gal-bar"><i></i></span><span>Prevucite</span></div>
         </div>
@@ -1211,7 +1222,7 @@
     <section id="o-nama" class="sec sec-paper">
       <div class="wrap about">
         <div>
-          <h2 data-split data-reveal>Kranovi su nam posao od osamdesetih</h2>
+          <h2 data-split data-reveal>Kranovi su nam posao od&nbsp;osamdesetih</h2>
           <ul class="facts">
             <li class="reveal" data-reveal><strong>40+</strong><span>godina popravljamo&nbsp;kranove</span></li>
             <li class="reveal" data-reveal style="--d:.06s"><strong>2006.</strong><span>osnovali smo&nbsp;Zemag</span></li>
@@ -1229,11 +1240,11 @@
     <section id="kontakt" class="sec sec-yellow">
       <div class="wrap contact">
         <div>
-          <h2 data-split data-reveal>Kran je stao? Pozovite.</h2>
+          <h2 data-split data-reveal>Kran&nbsp;je&nbsp;stao? Pozovite.</h2>
           <p class="reveal" data-reveal style="--d:.1s">Za hitan kvar najbrže je telefonom. Za montažu, demontažu ili delove možete i&nbsp;da pošaljete&nbsp;upit.</p>
           <a href="tel:+38163225932" class="phone-big reveal" data-reveal style="--d:.15s">063&nbsp;225&nbsp;932</a>
           <ul class="contact-meta reveal" data-reveal style="--d:.2s">
-            <li><span>Adresa</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Dr+Ivana+Ribara+72,+11070+Novi+Beograd" target="_blank" rel="noopener">Dr&nbsp;Ivana Ribara&nbsp;72, 11070&nbsp;Novi Beograd</a></span></li>
+            <li><span>Adresa</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Dr+Ivana+Ribara+72,+11070+Novi+Beograd" target="_blank" rel="noopener">Dr&nbsp;Ivana Ribara&nbsp;72, 11070&nbsp;Novi&nbsp;Beograd</a></span></li>
             <li><span>Telefon</span><span><a href="tel:+38163225932">+381&nbsp;63&nbsp;225&nbsp;932</a></span></li>
             <li><span>Firma</span><span>GR Zemag, građevinska radnja</span></li>
           </ul>
@@ -1271,7 +1282,7 @@
 
   <footer class="footer">
     <div class="wrap">
-      <span>© 2026 GR Zemag · Dr&nbsp;Ivana Ribara&nbsp;72, Novi Beograd</span>
+      <span>© 2026 GR Zemag · Dr&nbsp;Ivana Ribara&nbsp;72, Novi&nbsp;Beograd</span>
       <a href="tel:+38163225932">063&nbsp;225&nbsp;932</a>
     </div>
   </footer>
@@ -1357,6 +1368,14 @@
         if (e.key === 'Escape' && document.documentElement.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); }
       });
       window.addEventListener('resize', function () { if (window.innerWidth > 960) setMenu(false); });
+
+      /* logo: vrati na vrh strane, a adresa ostaje čista (bez #top) */
+      document.querySelector('.logo').addEventListener('click', function (e) {
+        e.preventDefault();
+        setMenu(false);
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      });
 
       /* galerija na telefonu: brojač i linija prate prevlačenje */
       var galTrack = document.querySelector('.gal-track');
